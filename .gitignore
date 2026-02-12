@@ -1,0 +1,36 @@
+# Build outputs
+bin/
+obj/
+out/
+
+# User-specific files
+*.user
+*.rsuser
+*.suo
+
+# IDE/editor
+.vs/
+.vscode/
+
+# Logs
+*.log
+logs/
+
+# Test/coverage
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# NuGet packages (when not using global cache)
+packages/
+
+# Local secrets and environment overrides
+appsettings.Local.json
+appsettings.*.local.json
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
