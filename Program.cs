@@ -70,6 +70,7 @@ builder.Services.AddCors(options =>
 
 // Register application services
 builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<ICustomerService, CustomerService>();
 
 // Add health checks
 builder.Services.AddHealthChecks();
@@ -101,6 +102,6 @@ app.UseSerilogRequestLogging();
 await DbSeeder.SeedAsync(app);
 
 // Provision IAM routes (uncomment after first run)
-//await app.ProvisionKemenkeuIam();
+// await app.ProvisionKemenkeuIam();
 
 app.Run();

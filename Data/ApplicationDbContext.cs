@@ -11,6 +11,7 @@ public class ApplicationDbContext : DbContext
     }
 
     public DbSet<Product> Products => Set<Product>();
+    public DbSet<Customer> Customers => Set<Customer>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -24,6 +25,16 @@ public class ApplicationDbContext : DbContext
             entity.HasIndex(p => p.Category);
             entity.HasIndex(p => p.IsActive);
             entity.HasIndex(p => p.CreatedAt);
+        });
+
+        // Configure Customer entity
+        modelBuilder.Entity<Customer>(entity =>
+        {
+            entity.HasQueryFilter(c => !c.IsDeleted);
+            entity.HasIndex(c => c.Npwp).IsUnique();
+            entity.HasIndex(c => c.Email);
+            entity.HasIndex(c => c.IsActive);
+            entity.HasIndex(c => c.CreatedAt);
         });
 
         // Apply snake_case naming convention for PostgreSQL
