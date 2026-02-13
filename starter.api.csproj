@@ -22,7 +22,7 @@
     <PackageReference Include="Serilog.Sinks.Seq" Version="8.0.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.0.0" />
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="10.0.0" />
-    <PackageReference Include="iam.plugin" Version="1.0.0" />
+    <PackageReference Include="Kemenkeu.IAM.Plugin" Version="1.0.0" />
   </ItemGroup>
 
 </Project>
