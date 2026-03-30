@@ -1,23 +1,33 @@
 namespace starter.api.Services;
 
 /// <summary>
-/// Product service implementation
+/// Product service implementation.
+/// Demonstrates <b>scope filtering</b> via <c>.ApplyScope()</c> — the extension pushes
+/// WHERE clauses into the database query so only authorized rows are fetched.
 /// </summary>
 public class ProductService : IProductService
 {
     private readonly ApplicationDbContext _context;
     private readonly ILogger<ProductService> _logger;
+    private readonly IKemenkeuScopeContext _scopeContext;
 
-    public ProductService(ApplicationDbContext context, ILogger<ProductService> logger)
+    public ProductService(
+        ApplicationDbContext context,
+        ILogger<ProductService> logger,
+        IKemenkeuScopeContext scopeContext)
     {
         _context = context;
         _logger = logger;
+        _scopeContext = scopeContext;
     }
 
     public async Task<ApiResponse<List<ProductDto>>> GetAllAsync()
     {
         try
         {
+            // Pre-processing: fetch user scopes and push filtering into SQL
+            var scopes = await _scopeContext.GetScopesAsync();
+
             var products = await _context.Products
                 .Where(p => !p.IsDeleted)
                 .OrderByDescending(p => p.CreatedAt)
@@ -34,6 +44,7 @@ public class ProductService : IProductService
                     CreatedAt = p.CreatedAt,
                     UpdatedAt = p.UpdatedAt
                 })
+                .ApplyScope(scopes) // → SQL WHERE category IN (...)
                 .ToListAsync();
 
             return ApiResponse<List<ProductDto>>.SuccessResponse(products, "Products retrieved successfully");
@@ -49,13 +60,11 @@ public class ProductService : IProductService
     {
         try
         {
-            var query = _context.Products.Where(p => !p.IsDeleted);
-            var totalCount = await query.CountAsync();
+            // Pre-processing: fetch user scopes and push filtering into SQL
+            var scopes = await _scopeContext.GetScopesAsync();
 
-            var products = await query
-                .OrderByDescending(p => p.CreatedAt)
-                .Skip((page - 1) * pageSize)
-                .Take(pageSize)
+            var baseQuery = _context.Products
+                .Where(p => !p.IsDeleted)
                 .Select(p => new ProductDto
                 {
                     Id = p.Id,
@@ -69,6 +78,14 @@ public class ProductService : IProductService
                     CreatedAt = p.CreatedAt,
                     UpdatedAt = p.UpdatedAt
                 })
+                .ApplyScope(scopes); // → SQL WHERE category IN (...)
+
+            var totalCount = await baseQuery.CountAsync();
+
+            var products = await baseQuery
+                .OrderByDescending(p => p.CreatedAt)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
                 .ToListAsync();
 
             var pagedResponse = PagedApiResponse<ProductDto>.SuccessResponse(

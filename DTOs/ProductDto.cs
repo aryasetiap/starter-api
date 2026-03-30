@@ -13,6 +13,7 @@ public class ProductDto
     public string? Description { get; set; }
     public decimal Price { get; set; }
     public int Stock { get; set; }
+    [KemenkeuScope(ScopeType = "Category")]
     public string? Category { get; set; }
     public string Sku { get; set; } = string.Empty;
     public bool IsActive { get; set; }
