@@ -1,3 +1,5 @@
+using Iam.Plugin.Services;
+
 namespace starter.api.Services;
 
 /// <summary>
@@ -30,7 +32,6 @@ public class ProductService : IProductService
 
             var products = await _context.Products
                 .Where(p => !p.IsDeleted)
-                .OrderByDescending(p => p.CreatedAt)
                 .Select(p => new ProductDto
                 {
                     Id = p.Id,
@@ -45,6 +46,7 @@ public class ProductService : IProductService
                     UpdatedAt = p.UpdatedAt
                 })
                 .ApplyScope(scopes) // → SQL WHERE category IN (...)
+                .OrderByDescending(p => p.CreatedAt)
                 .ToListAsync();
 
             return ApiResponse<List<ProductDto>>.SuccessResponse(products, "Products retrieved successfully");
