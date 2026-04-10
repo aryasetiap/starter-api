@@ -1,10 +1,9 @@
 global using System.ComponentModel.DataAnnotations;
 global using System.ComponentModel.DataAnnotations.Schema;
+global using Microsoft.AspNetCore.Http;
 global using Microsoft.EntityFrameworkCore;
-global using starter.api.Models;
 global using starter.api.DTOs;
-global using starter.api.Interfaces;
-global using starter.api.Services;
+global using starter.api.Models;
 global using starter.api.Data;
 global using Iam.Plugin.Attributes;
 global using Iam.Plugin.Services;

@@ -117,6 +117,7 @@ public class ProductController : ControllerBase
     /// Hard delete product (admin only)
     /// </summary>
     [HttpDelete("{id}/hard")]
+    [KemenkeuAuthorize("starter:products:hard-delete")]
     public async Task<ActionResult<ApiResponse<bool>>> HardDelete(Guid id)
     {
         var result = await _productService.HardDeleteAsync(id);

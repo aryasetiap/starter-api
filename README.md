@@ -34,9 +34,33 @@ starter.api/
 
 - .NET 10 SDK
 - PostgreSQL 15+
+- Node.js (for `clone.js`)
 - Docker (optional)
 
-## Quick Start
+## Creating a New API from This Template
+
+```bash
+cd starter.api
+node clone.js <name> [port]
+
+# Examples:
+node clone.js pr-dsc            # → ../pr-dsc.api/ on port 5001
+node clone.js pr-ksa 5200       # → ../pr-ksa.api/ on port 5200
+node clone.js referensi 5300    # → ../referensi.api/ on port 5300
+```
+
+The script automatically:
+- Copies all files to `../{name}.api/`
+- Renames `.csproj` and `.sln`
+- Replaces all `starter` namespace references
+- Updates DB name, IAM BackendName, and port
+- Removes build artifacts and `clone.js` from the new project
+
+After cloning, follow the printed **Next steps** to create the database and run migrations.
+
+---
+
+## Quick Start (running starter.api directly)
 
 ### 1. Update Configuration
 

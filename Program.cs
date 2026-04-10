@@ -1,7 +1,9 @@
 using Iam.Plugin.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.OpenApi;
 using Serilog;
+using starter.api.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +15,7 @@ Log.Logger = new LoggerConfiguration()
 builder.Host.UseSerilog();
 
 // Add services to the container
+builder.Services.AddRouting(options => options.LowercaseUrls = true);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
@@ -79,14 +82,32 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI(c =>
-    { 
+    {
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "Starter API v1");
     });
     app.UseDeveloperExceptionPage();
 }
+else
+{
+    app.UseMiddleware<GlobalExceptionHandlerMiddleware>();
+}
 
-app.UseForwardedHeaders();
+// Handle client-disconnects gracefully — prevents OperationCanceledException from being logged as 500
+app.Use(async (context, next) =>
+{
+    try { await next(context); }
+    catch (OperationCanceledException) when (context.RequestAborted.IsCancellationRequested)
+    {
+        context.Response.StatusCode = 499; // Client Closed Request
+    }
+});
+
+app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+});
 app.UseCors("AllowAll");
+app.UseSerilogRequestLogging();
 app.UseKemenkeuIam();
 app.UseAuthentication();
 app.UseAuthorization();
@@ -94,11 +115,12 @@ app.UseAuthorization();
 app.MapControllers();
 app.MapHealthChecks("/healthz");
 
-app.UseSerilogRequestLogging();
-
 await DbSeeder.SeedAsync(app);
 
-// Provision IAM routes (uncomment after first run)
-// await app.ProvisionKemenkeuIam();
+// Provision IAM routes — enable via IAM:ProvisionOnStartup in config
+if (app.Configuration.GetValue<bool>("IAM:ProvisionOnStartup"))
+{
+    await app.ProvisionKemenkeuIam();
+}
 
 app.Run();
