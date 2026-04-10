@@ -1,0 +1,99 @@
+Using launch settings from /Users/erickharmawan/Documents/GitHub/Satu APBN/starter.api/Properties/launchSettings.json...
+Building...
+[12:21:32 INF] Seed skipped: products table already has data.
+[12:21:32 INF] Seed skipped: customers table already has data.
+[12:21:32 INF] Now listening on: http://localhost:5001
+[12:21:32 INF] Application started. Press Ctrl+C to shut down.
+[12:21:32 INF] Hosting environment: Development
+[12:21:32 INF] Content root path: /Users/erickharmawan/Documents/GitHub/Satu APBN/starter.api
+[12:22:01 INF] Start processing HTTP request POST http://localhost:5094/iam-agent/authorize
+[12:22:01 INF] Sending HTTP request POST http://localhost:5094/iam-agent/authorize
+[12:22:03 INF] Received HTTP response headers after 2345.5239ms - 403
+[12:22:03 INF] End processing HTTP request after 2351.0305ms - 403
+[12:27:58 INF] Start processing HTTP request POST http://localhost:5094/iam-agent/authorize
+[12:27:58 INF] Sending HTTP request POST http://localhost:5094/iam-agent/authorize
+[12:28:01 INF] Received HTTP response headers after 3378.7609ms - 204
+[12:28:01 INF] End processing HTTP request after 3379.9398ms - 204
+[12:28:01 INF] Start processing HTTP request GET http://localhost:5094/iam-agent/scopes
+[12:28:01 INF] Sending HTTP request GET http://localhost:5094/iam-agent/scopes
+[12:28:04 INF] Received HTTP response headers after 2901.4718ms - 200
+[12:28:04 INF] End processing HTTP request after 2901.772ms - 200
+[12:28:04 INF] Start processing HTTP request POST http://localhost:5094/iam-agent/sieve
+[12:28:04 INF] Sending HTTP request POST http://localhost:5094/iam-agent/sieve
+[12:28:07 INF] Received HTTP response headers after 2880.1775ms - 200
+[12:28:07 INF] End processing HTTP request after 2880.5915ms - 200
+[12:28:07 INF] HTTP GET /Product responded 200 in 5889.8812 ms
+[12:28:32 INF] Start processing HTTP request POST http://localhost:5094/iam-agent/authorize
+[12:28:32 INF] Sending HTTP request POST http://localhost:5094/iam-agent/authorize
+[12:28:34 INF] Received HTTP response headers after 2324.1177ms - 204
+[12:28:34 INF] End processing HTTP request after 2325.3696ms - 204
+[12:28:34 INF] Start processing HTTP request GET http://localhost:5094/iam-agent/scopes
+[12:28:34 INF] Sending HTTP request GET http://localhost:5094/iam-agent/scopes
+[12:28:37 INF] Received HTTP response headers after 3008.005ms - 200
+[12:28:37 INF] End processing HTTP request after 3008.4328ms - 200
+[12:28:37 INF] Start processing HTTP request POST http://localhost:5094/iam-agent/sieve
+[12:28:37 INF] Sending HTTP request POST http://localhost:5094/iam-agent/sieve
+[12:28:40 INF] Received HTTP response headers after 2983.5296ms - 200
+[12:28:40 INF] End processing HTTP request after 2984.023ms - 200
+[12:28:40 INF] HTTP GET /Product responded 200 in 6005.8434 ms
+[13:32:32 INF] Start processing HTTP request POST http://localhost:5094/iam-agent/authorize
+[13:32:32 INF] Sending HTTP request POST http://localhost:5094/iam-agent/authorize
+[13:32:32 INF] Received HTTP response headers after 139.691ms - 401
+[13:32:32 INF] End processing HTTP request after 144.5618ms - 401
+[13:32:41 INF] Start processing HTTP request POST http://localhost:5094/iam-agent/authorize
+[13:32:41 INF] Sending HTTP request POST http://localhost:5094/iam-agent/authorize
+[13:32:41 INF] Received HTTP response headers after 2.5321ms - 401
+[13:32:41 INF] End processing HTTP request after 2.7045ms - 401
+[13:34:37 INF] Start processing HTTP request POST http://localhost:5094/iam-agent/authorize
+[13:34:37 INF] Sending HTTP request POST http://localhost:5094/iam-agent/authorize
+[13:34:40 INF] Received HTTP response headers after 2924.6633ms - 204
+[13:34:40 INF] End processing HTTP request after 2925.2142ms - 204
+[13:34:40 INF] Start processing HTTP request GET http://localhost:5094/iam-agent/scopes
+[13:34:40 INF] Sending HTTP request GET http://localhost:5094/iam-agent/scopes
+[13:34:43 INF] Received HTTP response headers after 2986.3927ms - 200
+[13:34:43 INF] End processing HTTP request after 2986.8315ms - 200
+[13:34:43 INF] Start processing HTTP request POST http://localhost:5094/iam-agent/sieve
+[13:34:43 INF] Sending HTTP request POST http://localhost:5094/iam-agent/sieve
+[13:34:46 INF] Received HTTP response headers after 2898.2085ms - 200
+[13:34:46 INF] End processing HTTP request after 2898.3711ms - 200
+[13:34:46 INF] HTTP GET /Product responded 200 in 5991.3198 ms
+[13:52:43 INF] Start processing HTTP request POST http://localhost:5094/iam-agent/authorize
+[13:52:43 INF] Sending HTTP request POST http://localhost:5094/iam-agent/authorize
+[13:52:45 INF] Received HTTP response headers after 2632.6476ms - 204
+[13:52:45 INF] End processing HTTP request after 2634.8875ms - 204
+[13:52:45 INF] Start processing HTTP request GET http://localhost:5094/iam-agent/scopes
+[13:52:45 INF] Sending HTTP request GET http://localhost:5094/iam-agent/scopes
+[13:52:48 INF] Received HTTP response headers after 2817.1427ms - 200
+[13:52:48 INF] End processing HTTP request after 2817.4595ms - 200
+[13:52:48 INF] Start processing HTTP request POST http://localhost:5094/iam-agent/sieve
+[13:52:48 INF] Sending HTTP request POST http://localhost:5094/iam-agent/sieve
+[13:52:51 INF] Received HTTP response headers after 2937.5632ms - 200
+[13:52:51 INF] End processing HTTP request after 2937.7532ms - 200
+[13:52:51 INF] HTTP GET /Product responded 200 in 5833.1771 ms
+[13:53:46 INF] Start processing HTTP request POST http://localhost:5094/iam-agent/authorize
+[13:53:46 INF] Sending HTTP request POST http://localhost:5094/iam-agent/authorize
+[13:53:50 INF] Received HTTP response headers after 4012.2285ms - 204
+[13:53:50 INF] End processing HTTP request after 4013.7582ms - 204
+[13:53:50 INF] Start processing HTTP request GET http://localhost:5094/iam-agent/scopes
+[13:53:50 INF] Sending HTTP request GET http://localhost:5094/iam-agent/scopes
+[13:53:52 INF] Received HTTP response headers after 2360.1627ms - 200
+[13:53:52 INF] End processing HTTP request after 2360.4057ms - 200
+[13:53:52 INF] Start processing HTTP request POST http://localhost:5094/iam-agent/sieve
+[13:53:52 INF] Sending HTTP request POST http://localhost:5094/iam-agent/sieve
+[13:53:55 INF] Received HTTP response headers after 2962.165ms - 200
+[13:53:55 INF] End processing HTTP request after 2962.5866ms - 200
+[13:53:55 INF] HTTP GET /Product responded 200 in 5339.7877 ms
+[13:54:44 INF] Start processing HTTP request POST http://localhost:5094/iam-agent/authorize
+[13:54:44 INF] Sending HTTP request POST http://localhost:5094/iam-agent/authorize
+[13:54:46 INF] Received HTTP response headers after 2721.9534ms - 204
+[13:54:46 INF] End processing HTTP request after 2722.2315ms - 204
+[13:54:46 INF] Start processing HTTP request GET http://localhost:5094/iam-agent/scopes
+[13:54:46 INF] Sending HTTP request GET http://localhost:5094/iam-agent/scopes
+[13:54:49 INF] Received HTTP response headers after 3012.3955ms - 200
+[13:54:49 INF] End processing HTTP request after 3013.5017ms - 200
+[13:54:49 INF] Start processing HTTP request POST http://localhost:5094/iam-agent/sieve
+[13:54:49 INF] Sending HTTP request POST http://localhost:5094/iam-agent/sieve
+[13:54:52 INF] Received HTTP response headers after 2978.7352ms - 200
+[13:54:52 INF] End processing HTTP request after 2979.0611ms - 200
+[13:54:52 INF] HTTP GET /Product responded 200 in 6008.1467 ms
+[13:55:15 INF] Application is shutting down...

@@ -3,7 +3,9 @@ using Iam.Plugin.Services;
 namespace starter.api.Services;
 
 /// <summary>
-/// Product service implementation
+/// Product service implementation.
+/// Demonstrates <b>scope filtering</b> via <c>.ApplyScope()</c> — the extension pushes
+/// WHERE clauses into the database query so only authorized rows are fetched.
 /// </summary>
 public class ProductService : IProductService
 {
@@ -25,6 +27,7 @@ public class ProductService : IProductService
     {
         try
         {
+            // Pre-processing: fetch user scopes and push filtering into SQL
             var scopes = await _scopeContext.GetScopesAsync();
 
             var products = await _context.Products
@@ -42,7 +45,7 @@ public class ProductService : IProductService
                     CreatedAt = p.CreatedAt,
                     UpdatedAt = p.UpdatedAt
                 })
-                .ApplyScope(scopes)
+                .ApplyScope(scopes) // → SQL WHERE category IN (...)
                 .OrderByDescending(p => p.CreatedAt)
                 .ToListAsync();
 
@@ -59,9 +62,10 @@ public class ProductService : IProductService
     {
         try
         {
+            // Pre-processing: fetch user scopes and push filtering into SQL
             var scopes = await _scopeContext.GetScopesAsync();
 
-            var query = _context.Products
+            var baseQuery = _context.Products
                 .Where(p => !p.IsDeleted)
                 .Select(p => new ProductDto
                 {
@@ -76,11 +80,11 @@ public class ProductService : IProductService
                     CreatedAt = p.CreatedAt,
                     UpdatedAt = p.UpdatedAt
                 })
-                .ApplyScope(scopes);
+                .ApplyScope(scopes); // → SQL WHERE category IN (...)
 
-            var totalCount = await query.CountAsync();
+            var totalCount = await baseQuery.CountAsync();
 
-            var products = await query
+            var products = await baseQuery
                 .OrderByDescending(p => p.CreatedAt)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
