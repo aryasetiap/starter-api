@@ -1,6 +1,7 @@
 using Iam.Plugin.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.Extensions.Http;
 using Microsoft.OpenApi;
 using Serilog;
 using starter.api.Middleware;
@@ -41,6 +42,10 @@ builder.Services.AddDbContextPool<ApplicationDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))
            .UseSnakeCaseNamingConvention()
 );
+
+// SSL bypass — demo server memakai HTTPS dengan partial chain;
+// filter ini menggantikan primary handler di semua HttpClient agar tidak gagal validasi.
+builder.Services.AddTransient<IHttpMessageHandlerBuilderFilter, IamSslBypassFilter>();
 
 // Configure Kemenkeu IAM
 builder.AddKemenkeuIam();

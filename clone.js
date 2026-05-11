@@ -120,7 +120,7 @@ copyDirSync(starterDir, targetDir);
 // ─── Step 2: Remove artifacts ────────────────────────────────
 
 console.log('  🧹 Removing build artifacts...');
-for (const dir of ['bin', 'obj', 'Migrations', '.git', 'nohup.out', 'iam.plugin.1.0.0.nupkg']) {
+for (const dir of ['bin', 'obj', 'Migrations', '.git', 'nohup.out', 'iam.plugin.1.0.0.nupkg', 'bin\\Debug', 'bin\\Release']) {
   const p = path.join(targetDir, dir);
   if (fs.existsSync(p)) {
     fs.rmSync(p, { recursive: true, force: true });
