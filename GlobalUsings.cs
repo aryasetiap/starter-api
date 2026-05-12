@@ -7,3 +7,5 @@ global using starter.api.Models;
 global using starter.api.Data;
 global using Iam.Plugin.Attributes;
 global using Iam.Plugin.Services;
+global using starter.api.Interfaces;
+global using starter.api.Services;
