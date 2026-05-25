@@ -26,6 +26,7 @@ coverage/
 packages/
 
 # Local secrets and environment overrides
+appsettings.Development.json
 appsettings.Local.json
 appsettings.*.local.json
 .env
