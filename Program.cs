@@ -11,6 +11,10 @@ var builder = WebApplication.CreateBuilder(args);
 // Configure Serilog
 Log.Logger = new LoggerConfiguration()
     .ReadFrom.Configuration(builder.Configuration)
+    .Enrich.FromLogContext()
+    .Enrich.WithMachineName()
+    .Enrich.WithEnvironmentName()
+    .Enrich.WithProperty("AppName", System.Reflection.Assembly.GetEntryAssembly()?.GetName().Name ?? "starter.api")
     .CreateLogger();
 
 builder.Host.UseSerilog();
@@ -112,7 +116,17 @@ app.UseForwardedHeaders(new ForwardedHeadersOptions
     ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
 });
 app.UseCors("AllowAll");
-app.UseSerilogRequestLogging();
+app.UseSerilogRequestLogging(options =>
+{
+    options.EnrichDiagnosticContext = (diagnosticContext, httpContext) =>
+    {
+        var username = httpContext.User?.Identity?.Name;
+        if (!string.IsNullOrEmpty(username))
+        {
+            diagnosticContext.Set("UserName", username);
+        }
+    };
+});
 app.UseKemenkeuIam();
 app.UseAuthentication();
 app.UseAuthorization();
