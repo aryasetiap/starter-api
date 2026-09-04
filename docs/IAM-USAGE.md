@@ -83,7 +83,7 @@ app.Run();
   "IAM": {
     "AppId": "3b28ac58-3697-44ba-88e0-28bcdd224415",
     "BackendName": "starter-api",
-    "BaseUri": "https://demo-coreapbn.kemenkeu.go.id/api/apbn/iam",
+  "BaseUri": "https://demo-coreapbn.kemenkeu.go.id/api/iam",
     "Authorization": "Bearer <admin-token-untuk-provisioning>"
   },
   "JWT": {
