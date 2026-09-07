@@ -24,7 +24,7 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.0.0" />
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="10.0.0" />
     <ProjectReference Condition="Exists('../iam.plugin/iam.plugin.csproj')" Include="../iam.plugin/iam.plugin.csproj" />
-    <PackageReference Condition="!Exists('../iam.plugin/iam.plugin.csproj')" Include="Kemenkeu.IAM.Plugin" Version="1.0.12" />
+    <PackageReference Condition="!Exists('../iam.plugin/iam.plugin.csproj')" Include="Kemenkeu.IAM.Plugin" Version="1.0.13" />
   </ItemGroup>
 
 </Project>

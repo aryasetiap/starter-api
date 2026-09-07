@@ -3,13 +3,12 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 # Copy csproj and restore dependencies
-COPY ["starter.api/starter.api.csproj", "starter.api/"]
-COPY ["iam.plugin/iam.plugin.csproj", "iam.plugin/"]
-RUN dotnet restore "starter.api/starter.api.csproj"
+COPY ["starter.api.csproj", "./"]
+RUN dotnet restore "starter.api.csproj"
 
 # Copy everything else and build
 COPY . .
-WORKDIR "/src/starter.api"
+WORKDIR "/src"
 RUN dotnet build "starter.api.csproj" -c Release -o /app/build
 
 # Publish stage

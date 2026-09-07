@@ -8,6 +8,10 @@ using starter.api.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Add container configuration (K8s secret volume mount)
+builder.Configuration.AddJsonFile("/app/settings/custom.json", optional: true, reloadOnChange: false);
+builder.Configuration.AddEnvironmentVariables();
+
 // Configure Serilog
 Log.Logger = new LoggerConfiguration()
     .ReadFrom.Configuration(builder.Configuration)
@@ -134,12 +138,26 @@ app.UseAuthorization();
 app.MapControllers();
 app.MapHealthChecks("/healthz");
 
-await DbSeeder.SeedAsync(app);
+try
+{
+    await DbSeeder.SeedAsync(app);
+}
+catch (Exception ex)
+{
+    Log.Error(ex, "An error occurred while migrating or seeding the database on startup.");
+}
 
 // Provision IAM routes — enable via IAM:ProvisionOnStartup in config
 if (app.Configuration.GetValue<bool>("IAM:ProvisionOnStartup"))
 {
-    await app.ProvisionKemenkeuIam();
+    try
+    {
+        await app.ProvisionKemenkeuIam();
+    }
+    catch (Exception ex)
+    {
+        Log.Warning(ex, "Failed to provision Kemenkeu IAM on startup. The application will continue running.");
+    }
 }
 
 app.Run();
